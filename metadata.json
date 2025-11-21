@@ -1,0 +1,5 @@
+{
+  "name": "PixelShift Converter & AI",
+  "description": "A professional client-side AVI to MP4 converter powered by FFmpeg.wasm, featuring Gemini 2.5 AI for intelligent video analysis and summarization.",
+  "requestFramePermissions": []
+}
