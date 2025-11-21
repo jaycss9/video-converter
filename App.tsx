@@ -1,3 +1,4 @@
+/// <reference lib="dom" />
 import React, { useState, useEffect, useRef } from 'react';
 import { VideoFile, AppState, AnalysisResult } from './types';
 import { ffmpegService } from './services/ffmpegService';
@@ -128,8 +129,24 @@ const App: React.FC = () => {
       <main className="w-full max-w-3xl space-y-8">
         {/* Step 1: Upload */}
         {!fileData && (
-          <section className="animate-fade-in">
-            <Dropzone onFileSelect={handleFileSelect} />
+          <section className="animate-fade-in space-y-6">
+             {appState === AppState.ERROR && error && (
+              <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-xl flex items-start gap-3">
+                <AlertTriangle className="shrink-0 mt-1" size={20} />
+                <div>
+                  <h4 className="font-semibold">Error</h4>
+                  <p className="text-sm mt-1 opacity-90">{error}</p>
+                   <button onClick={() => {setError(null); setAppState(AppState.IDLE);}} className="mt-3 text-xs uppercase font-bold tracking-wider hover:text-red-300">Dismiss</button>
+                </div>
+              </div>
+            )}
+            <Dropzone 
+              onFileSelect={handleFileSelect} 
+              onError={(msg) => {
+                setError(msg);
+                setAppState(AppState.ERROR);
+              }}
+            />
           </section>
         )}
 
